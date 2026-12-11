@@ -17,6 +17,8 @@ using Windows.Win32.Devices.DeviceAndDriverInstallation;
 using Windows.Win32.Foundation;
 
 using static Usbipd.Interop.UsbIp;
+using static Usbipd.Interop.VBoxUsb;
+using static Usbipd.Tools;
 
 namespace Usbipd;
 
@@ -270,6 +272,11 @@ sealed class ConnectedClient(ILogger<ConnectedClient> logger, ClientContext clie
             {
                 notification?.Dispose();
 
+                if (exportedDevice.Interfaces.Any(i => i.Item1 == UsbVideoInterfaceClass))
+                {
+                    await QuiesceVideoDeviceAsync(ClientContext.AttachedDevice, busId, exportedDevice.Interfaces.Count);
+                }
+
                 _ = UsbipdRegistry.Instance.SetDeviceAsDetached(device.PersistedGuid.Value);
 
                 ClientContext.AttachedDevice.Dispose();
@@ -308,6 +315,61 @@ sealed class ConnectedClient(ILogger<ConnectedClient> logger, ClientContext clie
         {
             mon?.Dispose();
         }
+    }
+
+    const byte UsbVideoInterfaceClass = 0x0e;
+    static readonly TimeSpan QuiesceStepTimeout = TimeSpan.FromSeconds(3);
+
+    /// <summary>
+    /// Some UVC cameras keep streaming when they are released mid-stream (client detach, unbind, network loss),
+    /// after which they only recover by replugging; SET_CONFIGURATION 0 alone does not stop them.
+    /// Closing the VBoxUsb handle does not abort the pipes, so before releasing we do what a clean close followed by
+    /// a replug would do: SET_INTERFACE alt 0 on every interface (aborts its pipes first), SET_CONFIGURATION 0,
+    /// and finally a port reset so the device firmware starts over.
+    /// VBoxUsb waits indefinitely for the device, so a device that no longer responds must not block the release.
+    /// </summary>
+    async Task QuiesceVideoDeviceAsync(DeviceFile device, BusId busId, int interfaceCount)
+    {
+        for (var i = 0; i < interfaceCount; ++i)
+        {
+            var selectInterface = new UsbSupSelectInterface() { bInterfaceNumber = (byte)i, bAlternateSetting = 0 };
+            if (!await TryQuiesceStepAsync(busId, $"SET_INTERFACE {i} alt 0",
+                () => device.IoControlAsync(SUPUSB_IOCTL.USB_SELECT_INTERFACE, StructToBytes(selectInterface), null)))
+            {
+                return;
+            }
+        }
+        if (!await TryQuiesceStepAsync(busId, "SET_CONFIGURATION 0",
+            () => device.IoControlAsync(SUPUSB_IOCTL.USB_SET_CONFIG, StructToBytes(new UsbSupSetConfig() { bConfigurationValue = 0 }), null)))
+        {
+            return;
+        }
+        if (await TryQuiesceStepAsync(busId, "port reset", () => device.IoControlAsync(SUPUSB_IOCTL.USB_RESET, null, null)))
+        {
+            Logger.VideoDeviceQuiesced(busId);
+        }
+    }
+
+    /// <returns>false only if the device did not respond in time; later steps would hang as well.</returns>
+    async Task<bool> TryQuiesceStepAsync(BusId busId, string step, Func<Task<uint>> startIoctl)
+    {
+        try
+        {
+            // IoControlAsync throws synchronously when DeviceIoControl fails immediately.
+            _ = await startIoctl().WaitAsync(QuiesceStepTimeout);
+        }
+        catch (TimeoutException)
+        {
+            Logger.VideoDeviceQuiesceFailed(busId, step, $"no response within {QuiesceStepTimeout.TotalSeconds} s");
+            return false;
+        }
+#pragma warning disable CA1031 // Do not catch general exception types
+        catch (Exception ex)
+#pragma warning restore CA1031 // Do not catch general exception types
+        {
+            Logger.VideoDeviceQuiesceFailed(busId, step, ex.Message);
+        }
+        return true;
     }
 
     async Task<OpCode> ReceiveOpCodeAsync(CancellationToken cancellationToken)

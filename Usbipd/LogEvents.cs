@@ -24,6 +24,12 @@ static partial class LogEvents
     [LoggerMessage(5, LogLevel.Information, "Auto-bind of device at {busId} ({instanceId}) by client {clientAddress}.")]
     public static partial void AutoBind(this ILogger logger, IPAddress clientAddress, BusId busId, string instanceId);
 
+    [LoggerMessage(6, LogLevel.Information, "Stopped and reset video device at {busId} before release.")]
+    public static partial void VideoDeviceQuiesced(this ILogger logger, BusId busId);
+
+    [LoggerMessage(7, LogLevel.Warning, "Video device at {busId}: {step} failed before release: {reason}")]
+    public static partial void VideoDeviceQuiesceFailed(this ILogger logger, BusId busId, string step, string reason);
+
     [LoggerMessage(1000, LogLevel.Debug, "{text}")]
     public static partial void Debug(this ILogger logger, string text);
 
