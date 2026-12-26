@@ -9,8 +9,8 @@
 #	The latest version can be obtained from
 #		http://www.linux-usb.org/usb.ids
 #
-# Version: 2026.11.25
-# Date:    2026-11-25 20:34:02
+# Version: 2026.12.25
+# Date:    2026-12-25 20:34:01
 #
 
 # Vendors, devices and interfaces. Please keep sorted.
@@ -31,6 +31,7 @@
 	7788  counterfeit flash drive
 001f  Walmart
 	0b21  AB13X Headset Adapter
+0028  beyerdynamic GmbH & Co. KG beyerdynamic PRO X
 0040  Anyware Corporation
 	073d  Mini Multimedia 2.4GHz Wireless Keyboard with Touch Pad
 0042  DMT
@@ -39,7 +40,7 @@
 0078  Microntek
 	0006  Joystick
 0079  DragonRise Inc.
-	0006  PC TWIN SHOCK Gamepad
+	0006  Generic Gaming Device
 	0011  Gamepad
 	1800  Mayflash Wii U Pro Game Controller Adapter [DirectInput]
 	181b  Venom Arcade Joystick
@@ -142,7 +143,7 @@
 	2105  AVRONE!
 	2106  STK600 development board
 	2107  AVR Dragon
-	2109  STK541 ZigBee Development Board
+	2109  STK541 Zigbee Development Board
 	210a  AT86RF230 [RZUSBSTICK] transceiver
 	210d  XPLAIN evaluation kit (CDC ACM)
 	2110  AVR JTAGICE3 Debugger and Programmer
@@ -849,7 +850,7 @@
 	8372  FT8U100AX Serial Port
 	8508  Selectronic SP PRO
 	87d0  Cressi Dive Computer Interface
-	8a28  Rainforest Automation ZigBee Controller
+	8a28  Rainforest Automation Zigbee Controller
 	8a98  TIAO Multi-Protocol Adapter
 	8b28  Alpermann+Velte TCI70
 	8b29  Alpermann+Velte TC60 CLS
@@ -2041,6 +2042,8 @@
 	0400  HOTAS Cougar
 	0402  HOTAS Warthog Joystick
 	0404  HOTAS Warthog Throttle
+	0422  Sol-R [R] Flightstick
+	042a  Sol-R [L] Flightstick
 	044f  GP XID
 	0f00  Steering Wheel for Xbox
 	0f03  Steering Wheel for Xbox
@@ -2087,7 +2090,7 @@
 	1446  TUSB2040/2070 Hub
 	16a2  CC Debugger
 	16a6  BM-USBD1 BlueRobin RF heart rate sensor receiver
-	16a8  CC2531 ZigBee
+	16a8  CC2531 Zigbee
 	16ae  CC2531 Dongle
 	2036  TUSB2036 Hub
 	2046  TUSB2046 Hub
@@ -2720,6 +2723,7 @@
 	003d  Raptor Gaming Keyboard Integrated Hub
 	003e  SmartTerminal ST-2xxx
 	0041  G86 6240 Keyboard
+	004b  G84-5400 Keyboard with Trackball [ML5400]
 	0076  MX-Board 3.0 G80-3850
 	0077  MX BOARD 3.0S FL NBL Keyboard
 	0079  MX BOARD 3.0S FL RGB Keyboard
@@ -2894,6 +2898,7 @@
 	092d  QuickCam Express / Go
 	092e  QuickCam Chat
 	092f  QuickCam Express Plus
+	0945  BRIO 301 Full HD Webcam
 	0950  Pocket Camera
 	0960  ClickSmart 420
 	0970  Pocket750
@@ -2938,6 +2943,7 @@
 	0a90  Zone Receiver
 	0aaa  Logitech G PRO X Gaming Headset
 	0ac4  G535 Wireless Gaming Headset
+	0ad5  Yeti Orb microphone
 	0b02  C-UV35 [Bluetooth Mini-Receiver] (HID proxy mode)
 	8801  Video Camera
 	b014  Bluetooth Mouse M336/M337/M535
@@ -3083,6 +3089,10 @@
 	c251  GamePanel for Dell XPS M1730
 	c260  G29 Driving Force Racing Wheel [PS4]
 	c262  G920 Driving Force Racing Wheel
+	c266  G923 Racing Wheel [PS4]
+	c268  G HUB PRO Racing Wheel [PlayStation]
+	c26e  G923 Racing Wheel [Xbox One]
+	c272  G HUB PRO Racing Wheel [Xbox]
 	c281  WingMan Force
 	c283  WingMan Force 3D
 	c285  WingMan Strike Force 3D
@@ -3134,6 +3144,8 @@
 	c33a  G413 Gaming Keyboard
 	c33e  G915 Mechanical Keyboard
 	c33f  G815 Mechanical Keyboard
+	c345  K835 TKL Mechanical Keyboard (Y-U0045)
+	c354  MX Creative Keypad (YU0083)
 	c401  TrackMan Marble Wheel
 	c402  Marble Mouse (2-button)
 	c403  Turbo TrackMan Marble FX
@@ -3340,6 +3352,7 @@
 	262c  SPC230NC Webcam
 	2721  PTA 317 TV Camera
 	485d  Senselock SenseIV v2.x
+	485e  KEYLOK3 Dongle
 	df55  LPCXpresso LPC-Link
 0472  Chicony Electronics Co., Ltd
 	0065  PFU-65 Keyboard [Chicony]
@@ -3605,6 +3618,7 @@
 	e0c8  MediaTek MT7921 Bluetooth
 	e0cd  MediaTek Bluetooth Adapter
 	e0d8  Bluetooth 5.2 Adapter [MediaTek MT7922]
+	e111  MediaTek MT7925 Bluetooth
 048a  S-MOS Systems, Inc.
 048c  Alps Electric Ireland, Ltd
 048d  Integrated Technology Express, Inc.
@@ -5278,6 +5292,8 @@
 	900a  PICkit3
 	9012  PICkit4
 	9015  ICD 4 In-Circuit Debugger
+	9018  Microchip Snap Debugger
+	9019  Snap Debugger
 	c001  PicoLCD 20x4
 	e11c  TL866CS EEPROM Programmer [MiniPRO]
 	e72e  YuanCon
@@ -5292,6 +5308,7 @@
 	f437  SBE Tech Ultrasonic Anemometer
 	f4b5  SmartScope
 	f5fe  TrueRNG
+	f8d6  Piston Medical Device
 	f8da  Hughski Ltd. ColorHug
 	f8e8  Harmony 300/350 Remote
 	f91c  SPROG IIv3
@@ -5302,6 +5319,7 @@
 	fbbb  DiscFerret Magnetic Disc Analyser (active mode)
 	fc1e  Bachrus Speedometer Interface
 	fc92  Open Bench Logic Sniffer
+	fedc  Piston Medical Device
 	ffee  Devantech USB-ISS
 	ffef  PICoPLC [APStech]
 04d9  Holtek Semiconductor, Inc.
@@ -5319,6 +5337,7 @@
 	1203  Keyboard
 	1400  PS/2 keyboard + mouse controller
 	1503  Keyboard
+	1504  Keyboard
 	1603  Keyboard
 	1605  Keyboard
 	1702  Keyboard LKS02
@@ -14057,27 +14076,38 @@
 	0169  Mass Storage Device
 	0171  Mass Storage Device
 	0176  Mass Storage Device
+	0177  USB 2.0 Card Reader
 	0178  Mass Storage Device
 	0179  RTL8188ETV Wireless LAN 802.11n Network Adapter
 	0184  RTS5182 Card Reader
 	0186  Card Reader
 	0301  multicard reader
+	0306  USB 3.0 Card Reader
 	0307  Card Reader
 	0316  Card Reader
 	0326  Card reader
+	0401  USB 3.0 Hub
 	0411  Hub
-	0811  Realtek 8812AU/8821AU 802.11ac WLAN Adapter [USB Wireless Dual-Band Adapter 2.4/5Ghz]
+	0811  RTL8811AU 802.11ac WLAN Adapter
 	0821  RTL8821A Bluetooth
 	1724  RTL8723AU 802.11n WLAN Adapter
 	1a2b  RTL8188GU 802.11n WLAN Adapter (Driver CDROM Mode)
+	2005  RTL8188GU 802.11n WLAN Adapter (After Modeswitch)
+	2171  BillBoard Device
+	2172  BillBoard Device
 	2831  RTL2831U DVB-T
 	2832  RTL2832U DVB-T
 	2838  RTL2838 DVB-T
+	385a  RTL8852AE-VT 802.11a/b/g/n/ac/ax Wi-Fi 6 WLAN / Bluetooth 5.2
+	4937  USB2.0 Microphone [Maono AU-PM422]
+	4b77  X Audio
+	4ef0  USB HP MIC Adapter
 	5401  RTL 8153 USB 3.0 hub with gigabit ethernet
 	5411  RTS5411 Hub
 	568c  Integrated Webcam HD
 	570c  Asus laptop camera
 	5730  HP 2.0MP High Definition Webcam
+	573c  Integrated Webcam HD
 	5751  Integrated Webcam
 	5775  HP "Truevision HD" laptop camera
 	5776  HP Truevision HD integrated webcam
@@ -14085,12 +14115,15 @@
 	57cc  HD Webcam - Realtek Semiconductor
 	57cf  HD WebCam
 	57da  Built-In Video Camera
+	5801  Integrated Webcam
+	5822  Webcam
 	58c2  Integrated Webcam HD
 	58c8  Integrated Webcam HD
 	8150  RTL8150 Fast Ethernet Adapter
 	8151  RTL8151 Adapteon Business Mobile Networks BV
 	8152  RTL8152 Fast Ethernet Adapter
 	8153  RTL8153 Gigabit Ethernet Adapter
+	8156  RTL8156 2.5GBASE-T Ethernet Adapter
 	8171  RTL8188SU 802.11n WLAN Adapter
 	8172  RTL8191SU 802.11n WLAN Adapter
 	8174  RTL8192SU 802.11n WLAN Adapter
@@ -14107,11 +14140,16 @@
 	8198  RTL8187B Wireless Adapter
 	8199  RTL8187SU 802.11g WLAN Adapter
 	8723  RTL8723A Bluetooth
+	8771  RTL8761BU Bluetooth Adapter
 	8812  RTL8812AU 802.11a/b/g/n/ac 2T2R DB WLAN Adapter
 	8813  RTL8814AU 802.11a/b/g/n/ac Wireless Adapter
 	881a  RTL8812AU-VS 802.11a/b/g/n/ac 2T2R DB WLAN Adapter
 	8821  RTL8821A Bluetooth
-	9210  RTL9210 M.2 NVME Adapter
+	9201  RTL9201 SATA bridge Adapter
+	9210  RTL9210B PCIe Gen3x2 / SATA Gen3 Bridge
+	9211  Realtek RTL9211
+	a192  RTL8192EU [Tenda U6]
+	a725  Bluetooth 5.1 dongle
 	a811  RTL8811AU 802.11a/b/g/n/ac WLAN Adapter
 	b009  Realtek Bluetooth 4.2 Adapter
 	b00a  Realtek Bluetooth 4.2 Adapter
@@ -14122,8 +14160,17 @@
 	b723  RTL8723B Bluetooth
 	b728  RTL8723B Bluetooth
 	b72a  RTL8723B Bluetooth
+	b739  Bluetooth
 	b812  RTL88x2bu [AC1200 Techkey]
+	b82c  RTL8822BU 802.11ac Wireless/Bluetooth adapter
+	b851  RTL8851BU 802.11ax WLAN and Bluetooth Adapter [BrosTrend AX900 Mini]
+	b85b  Bluetooth Radio
+	c811  RTL8811CU 802.11a/b/g/n/ac Wireless Adapter
+	c822  RTL8822CE Bluetooth
+	c82c  RTW8822CU wifi5 wireless
+	c832  Realtek 8832CU Wireless LAN WiFi 6 USB NIC [Fenvi]
 	f179  RTL8188FTV 802.11b/g/n 1T1R 2.4G WLAN Adapter
+	f192  RTL8192FU 802.11b/g/n WLAN Adapter (After Modeswitch)
 0bdb  Ericsson Business Mobile Networks BV
 	1000  BV Bluetooth Device
 	1002  Bluetooth Device 1.2
@@ -23179,6 +23226,7 @@
 	0001  AuthentiKey
 3767  Fanatec
 	0101  Speedster 3 Forceshock Wheel
+37c5  OpenMV, LLC
 3838  WEM
 	0001  5-in-1 Card Reader
 	1031  2.4G Wireless Mouse
@@ -23680,6 +23728,8 @@
 73d8  Progeny Dental Equipment Specialists
 	0104  VetPro DR, Size 1
 	0105  VetPro DR, Size 2
+7447  USCutter, Inc
+	5419  MH 721-MK2 Vinyl Cutter
 7669  Venable Instruments
 	350c  Model 350c, Frequency Response Analyzer
 	5140  Model 5140, Frequency Response Analyzer
